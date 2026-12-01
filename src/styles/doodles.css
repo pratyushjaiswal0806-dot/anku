@@ -20,7 +20,7 @@
 .dd--notes { width: 40px; color: var(--blush); }
 
 /* home · contact — one through-line */
-.oneline { margin: -20px calc(var(--pad) * -1) 0; overflow: hidden; color: var(--wine); }
+.oneline { margin: -20px calc(var(--pad) * -1) 0; overflow: hidden; color: var(--wine); aspect-ratio: 1200 / 160; }
 .oneline__svg { display: block; width: max(100%, 760px); height: auto; margin-left: 50%; translate: -50% 0; overflow: visible; }
 .oneline .dd__s { stroke-width: 2.6; }
 .oneline__cap { margin-top: 6px; font-size: 20px; color: var(--cherry); rotate: -2deg; }

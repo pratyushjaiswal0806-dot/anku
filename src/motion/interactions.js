@@ -136,7 +136,7 @@ export function initDelights() {
     buffer = (buffer + e.key.toLowerCase()).slice(-6);
     if (buffer === 'kathak') {
       buffer = '';
-      gsap.to('.brandmark__mono, .tarot--main, .service__tab', { rotation: '+=360', duration: 1.8, ease: 'expo.inOut', stagger: 0.06 });
+      gsap.to('.tarot--main, .service__tab', { rotation: '+=360', duration: 1.8, ease: 'expo.inOut', stagger: 0.06 });
       toast('<span>dhin dha!</span> a kathak spin, just for you');
     }
   });

@@ -267,11 +267,12 @@ html.lift-closed .lift__sign, .is-arriving .lift__sign { transform: translate(-5
 }
 .site-header.is-dark { color: var(--sky); }
 .site-header.is-hidden { transform: translateY(-110%); }
-.brandmark { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.04em; text-transform: lowercase; }
-.brandmark__mono { width: 40px; height: 40px; border-radius: 50%; background: currentColor; display: grid; place-items: center; transition: transform 0.8s var(--ease); }
-.brandmark:hover .brandmark__mono { transform: rotate(-12deg) scale(1.08); }
-.brandmark__mono span { color: var(--sky); font-size: 14px; letter-spacing: -0.02em; }
-.site-header.is-dark .brandmark__mono span { color: var(--wine); }
+/* Script wordmark, same stroke and slant as the footer logo (sticker-slap-footer.tsx). */
+.brandmark { display: inline-flex; justify-self: start; color: inherit; line-height: 0; }
+.brandmark__svg { display: block; height: 34px; width: auto; overflow: visible; transition: transform 0.8s var(--ease); }
+.brandmark:hover .brandmark__svg { transform: rotate(-4deg); }
+.brandmark__svg path { fill: none; stroke: currentColor; stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .brandmark__svg { height: 28px; } }
 .nav { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(251, 248, 242, 0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(90, 24, 32, 0.14); }
 .site-header.is-dark .nav { background: rgba(58, 14, 20, 0.45); box-shadow: inset 0 0 0 1px rgba(214, 229, 247, 0.16); }
 .nav a { position: relative; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-transform: lowercase; transition: color 0.4s, background-color 0.4s; }

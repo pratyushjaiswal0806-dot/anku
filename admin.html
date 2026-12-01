@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Briefs — admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      body { margin: 0; padding: 32px 24px; font: 15px/1.5 system-ui, sans-serif; background: #f7f3ee; color: #2a1a1d; }
+      h1 { font-size: 22px; margin: 0 0 20px; }
+      form.login { display: flex; gap: 8px; max-width: 360px; }
+      form.login[hidden] { display: none; }
+      input { flex: 1; padding: 10px 12px; font: inherit; border: 1px solid #c9bcb4; border-radius: 4px; }
+      button { padding: 10px 16px; font: inherit; background: #5a1820; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+      .status { margin: 16px 0; color: #7a5a5f; }
+      .error { color: #a11d1d; }
+      .brief { background: #fff; border: 1px solid #e3d9d1; border-radius: 6px; padding: 16px 18px; margin-bottom: 14px; }
+      .brief__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #6b5459; margin-bottom: 8px; }
+      .brief__name { font-weight: 600; color: #2a1a1d; }
+      .brief__message { white-space: pre-wrap; margin: 0; }
+      .brief__tags { font-size: 13px; margin-bottom: 8px; }
+    </style>
+    <script type="module" src="/src/admin.js"></script>
+  </head>
+  <body>
+    <h1>Briefs</h1>
+    <form class="login" id="login-form" hidden>
+      <input type="password" id="admin-password" placeholder="admin password" autocomplete="current-password" required />
+      <button type="submit">unlock</button>
+    </form>
+    <p class="status" id="status">Loading…</p>
+    <div id="briefs"></div>
+  </body>
+</html>

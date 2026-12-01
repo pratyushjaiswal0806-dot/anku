@@ -32,7 +32,7 @@ export function mountFooter(el: HTMLElement) {
         { title: 'dispatch brief', href: '/contact.html' },
       ]}
       officeLabel="based in"
-      address={['mumbai, india', 'open worldwide']}
+      address={['bengaluru, india', 'open worldwide']}
       mapLabel="local time in india"
       mapHref="/contact.html"
       contactLabel="correspondence"

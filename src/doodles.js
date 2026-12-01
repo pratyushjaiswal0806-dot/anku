@@ -1,6 +1,6 @@
 // Hand-drawn doodles + the one-line social strip.
 // Markup hooks:  <span class="dd" data-doodle="camera"></span>   ·   <div data-oneline></div>
-import { gsap, $, $$, reduceMotion, finePointer } from './motion/core.js';
+import { gsap, ScrollTrigger, $, $$, reduceMotion, finePointer } from './motion/core.js';
 
 /* ─────────── the sketchbook ───────────
    s = stroked paths (drawn on), f = filled bits (popped in after) */
@@ -127,9 +127,6 @@ export function render() {
     document.body.prepend(s);
   }
   $$('[data-doodle]').forEach((el) => { el.innerHTML = svgOf(el.dataset.doodle); });
-  $$('[data-oneline]').forEach((el) => {
-    el.innerHTML = `<svg class="oneline__svg" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="dd__s" pathLength="1" d="${onelinePath()}"/></svg>`;
-  });
 }
 
 export function animate() {
@@ -159,11 +156,21 @@ export function animate() {
     });
   });
 
-  // the one-liner: the pen follows your scroll
+  // the one-liner: nothing is on the page until the section arrives, then it is drawn once
   $$('[data-oneline]').forEach((el) => {
-    const p = $('.dd__s', el);
-    gsap.set(p, { strokeDasharray: '1 1.02', strokeDashoffset: 1 });
-    gsap.to(p, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'bottom 35%', scrub: 0.8 } });
+    const markup = `<svg class="oneline__svg" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="dd__s" d="${onelinePath()}"/></svg>`;
+    if (reduceMotion) { el.innerHTML = markup; return; }
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      once: true,
+      onEnter: () => {
+        el.innerHTML = markup;
+        const p = $('.dd__s', el);
+        const len = Math.ceil(p.getTotalLength());
+        gsap.fromTo(p, { strokeDasharray: `${len} ${len}`, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 3.2, ease: 'power1.inOut' });
+      },
+    });
   });
 }
 

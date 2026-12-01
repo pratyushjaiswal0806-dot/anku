@@ -639,7 +639,7 @@ export default function StickerSlapFooter({
   jobsLabel = "index",
   jobs = DEFAULT_JOBS,
   officeLabel = "based in",
-  address = ["mumbai, india", "open worldwide"],
+  address = ["bengaluru, india", "open worldwide"],
   mapLabel = "local time in india",
   mapHref = "/contact.html",
   contactLabel = "correspondence",
