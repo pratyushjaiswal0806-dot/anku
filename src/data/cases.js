@@ -13,6 +13,7 @@ export const cases = [
     sector: 'Enterprise',
     hook: 'An enterprise voice, kept consistent across many brand pages.',
     cover: img('adani-1'),
+    coverLogo: '/assets/logos/adani.webp',
     objective:
       'Built and maintained a consistent digital presence across multiple Adani Group brand pages, managing content, campaigns, and stakeholder communication at enterprise scale.',
     role: ['Social media planning', 'Campaign coordination', 'Content management', 'Stakeholder handling'],
@@ -38,6 +39,7 @@ export const cases = [
     sector: 'Beauty · Fashion',
     hook: 'A brand architecture, rebuilt across store and screen.',
     cover: img('nykaa-edge'),
+    coverLogo: '/assets/logos/nykaa-circle.webp',
     objective:
       'Overhaul Nykaa’s brand architecture across offline and digital touchpoints for a cohesive, modern identity.',
     role: ['Project management', 'Campaign coordination', 'Stakeholder handling'],
@@ -60,6 +62,7 @@ export const cases = [
     sector: 'F&B · Spirits',
     hook: 'A premium Indian gin, from Goa to Singapore and back.',
     cover: img('sns-aer'),
+    coverLogo: '/assets/logos/stranger.webp',
     objective:
       'Grow brand recognition and community engagement for a premium Indian gin brand across global and local launches.',
     role: ['Social media planning', 'Campaign coordination', 'Content management', 'Stakeholder handling'],
@@ -86,7 +89,8 @@ export const cases = [
     brand: 'Serious Slice',
     sector: 'F&B · QSR',
     hook: 'A pizza brand that takes its slices seriously, and its socials less so.',
-    cover: null,
+    cover: '/assets/logos/serious-slice-lg.webp',
+    coverFit: 'logo', // wordmark on white, not a campaign still
     objective:
       'Turn a fast-growing pizza chain into a brand people talk about: sharper positioning, a louder social voice and store launches that fill tables on day one.',
     role: ['Brand strategy', 'Social media management', 'Launch campaigns', 'Creator partnerships'],
@@ -306,7 +310,7 @@ export const sideProjects = [
     text: 'Conceptualised, directed, shot, scripted and edited a cover of <em>3:00 AM</em> by Finding Hope, featuring Shriti Thakur.',
     img: img('side-music'),
     alt: 'Still from the 3:00 AM music video cover',
-    href: 'https://www.youtube.com/results?search_query=3%3A00+AM+Finding+Hope+Shriti+x+Ankita+cover',
+    href: 'https://youtu.be/5UgFuggCO3Q',
   },
   {
     kind: 'academic project',
@@ -314,7 +318,7 @@ export const sideProjects = [
     text: 'A mock Snickers TVC inspired by The Family Man, conceptualised and executed end-to-end, from scripting to final edit.',
     img: img('side-snickers'),
     alt: 'Still from the Snickers × The Family Man mock TVC',
-    href: 'https://www.youtube.com/results?search_query=Snickers+x+The+Family+Man+Mock+TVC+Ankita+Shah',
+    href: 'https://youtu.be/vsD45-x8320',
   },
   {
     kind: 'academic project',
@@ -322,7 +326,7 @@ export const sideProjects = [
     text: 'A rural marketing project: a social awareness campaign for sanitation and hygiene in rural communities.',
     img: img('side-surakhshat'),
     alt: 'Still from SuRAKHshat, a rural sanitation campaign',
-    href: 'https://www.youtube.com/results?search_query=SuRAKHshat+campaign+rural+sanitation',
+    href: 'https://youtu.be/gIMX9BE9qTo',
   },
 ];
 

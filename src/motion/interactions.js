@@ -16,9 +16,28 @@ export function initCursor() {
   const rx = gsap.quickTo(ring, 'x', { duration: 0.55, ease: 'power3' });
   const ry = gsap.quickTo(ring, 'y', { duration: 0.55, ease: 'power3' });
 
+  // squash & stretch the ring along its direction of travel
+  let px = 0, py = 0, sx = 1, sy = 1, rot = 0, raf = 0;
+  const settle = () => {
+    sx += (1 - sx) * 0.18; sy += (1 - sy) * 0.18;
+    ring.style.setProperty('--sx', sx.toFixed(3));
+    ring.style.setProperty('--sy', sy.toFixed(3));
+    raf = (Math.abs(sx - 1) > 0.002 || Math.abs(sy - 1) > 0.002) ? requestAnimationFrame(settle) : 0;
+  };
   window.addEventListener('mousemove', (e) => {
     dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
     cursor.classList.remove('is-hidden');
+    if (!reduceMotion && !cursor.classList.contains('has-label')) {
+      const vx = e.clientX - px, vy = e.clientY - py;
+      const v = Math.min(Math.hypot(vx, vy) / 60, 0.35);
+      if (v > 0.02) {
+        rot = Math.atan2(vy, vx) * 180 / Math.PI;
+        sx = 1 + v; sy = 1 - v * 0.5;
+        ring.style.setProperty('--rot', rot.toFixed(1) + 'deg');
+        if (!raf) raf = requestAnimationFrame(settle);
+      }
+    }
+    px = e.clientX; py = e.clientY;
   }, { passive: true });
   document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
   window.addEventListener('mousedown', () => cursor.classList.add('is-down'));

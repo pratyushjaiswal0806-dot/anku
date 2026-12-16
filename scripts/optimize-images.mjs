@@ -10,7 +10,8 @@ const assets = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'as
 const size = (p) => statSync(p).size;
 
 // Brand logos used on the home wall, rendered at ~90 CSS px. 360px wide covers 3x screens.
-const LOGOS = ['adani', 'amante', 'apollo', 'breathe-in', 'cornucopia', 'delta-reliance', 'frnd', 'jiohotstar', 'nykaa', 'snack-a-doodle', 'stranger'];
+// (adani, amante, delta-reliance, frnd, jiohotstar, nykaa, serious-slice, snack-a-doodle were re-exported straight to webp from new sources, so they have no png master.)
+const LOGOS = ['apollo', 'breathe-in', 'cornucopia', 'stranger'];
 
 const jobs = [
   // Hero portrait is shown at most 350 CSS px wide (230px on phones). srcset chooses between the two.

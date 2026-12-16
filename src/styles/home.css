@@ -5,7 +5,7 @@
   position: relative; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
   background: var(--sky); color: var(--wine);
-  padding: calc(var(--header-h) + 20px) var(--pad) 0;
+  padding: calc(var(--header-h) + 20px) var(--pad) var(--seam);
   display: flex; flex-direction: column;
 }
 .hero__grid { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(30px, 5vw, 80px); align-items: center; padding-bottom: 30px; }
@@ -151,8 +151,8 @@ a.brand__tile:focus-visible { outline: 2px solid var(--blush); outline-offset: 3
 .offering {
   background: var(--sky);
   color: var(--wine);
-  padding: clamp(64px, 7vw, 110px) var(--pad) 0;
-  position: relative;
+  /* bottom pad = the seam: the last folder runs on under the next sheet */
+  padding: var(--section-pad) var(--pad) var(--seam);
   overflow: clip;
 }
 
@@ -187,6 +187,7 @@ a.brand__tile:focus-visible { outline: 2px solid var(--blush); outline-offset: 3
 }
 
 /* ───────── Paper folder stack ───────── */
+.offering__head .sec-kicker { margin-bottom: 4px; }
 .offering__curated { font-size: clamp(12px, 1.1vw, 14px); font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--wine-2); }
 
 .offering-stack {
@@ -208,6 +209,7 @@ a.brand__tile:focus-visible { outline: 2px solid var(--blush); outline-offset: 3
 }
 .folder:not(:first-child) { margin-top: calc(var(--pitch) - var(--tab-h) - var(--body-h)); }
 .folder.is-open { height: calc(var(--tab-h) + var(--body-h) + var(--open)); }
+.folder:last-child .folder__body { bottom: calc(var(--seam) * -1); }
 .folder:not(.is-open):hover .folder__tab { translate: 0 -5px; }
 .folder:has(.folder__btn:focus-visible) .folder__tab { outline: 2px solid var(--wine); outline-offset: 2px; }
 
@@ -303,9 +305,8 @@ a.brand__tile:focus-visible { outline: 2px solid var(--blush); outline-offset: 3
 
 /* ───────── Responsive ───────── */
 @media (max-width: 760px) {
-  .offering { padding: 50px var(--pad) 0; }
   .offering__head { margin-bottom: 28px; }
-  .offering-stack { --tab-h: 62px; --pitch: 88px; --body-h: 180px; --open: 180px; }
+  .offering-stack { --tab-h: 62px; --pitch: 88px; --body-h: 180px; --open: 250px; }
   .folder__content { grid-template-columns: 1fr; padding-top: 18px; gap: 12px; }
   .folder__desc { grid-row: auto; font-size: clamp(20px, 5.5vw, 24px); }
   .folder__outcome { display: block; margin-top: 4px; }
@@ -378,8 +379,9 @@ a.brand__tile:focus-visible { outline: 2px solid var(--blush); outline-offset: 3
 /* ═════════════════════════════════════════════
    05 · CONTACT — the sign, and what to send
    ═════════════════════════════════════════════ */
-.contact { background: var(--sky); color: var(--wine); padding: var(--section-pad) var(--pad); text-align: center; overflow: hidden; }
-.contact__title { margin-top: 26px; font-size: clamp(52px, 8.4vw, 144px); line-height: 0.9; }
+.contact { background: var(--sky); color: var(--wine); padding: var(--section-pad) var(--pad) var(--section-pad-sm); text-align: center; overflow: hidden; }
+.contact__kicker { margin-top: 30px; }
+.contact__title { margin-top: 18px; font-size: clamp(52px, 8.4vw, 144px); line-height: 0.9; }
 .contact__title em { color: var(--cherry); }
 .contact__line { display: block; overflow: hidden; padding: 0 0.04em 0.1em; margin: 0 -0.04em -0.1em; }
 .sign-wrap { position: relative; width: min(100%, 560px); margin: 0 auto; transform-origin: 50% 0; }
@@ -418,7 +420,7 @@ a.brand__tile:focus-visible { outline: 2px solid var(--blush); outline-offset: 3
 .contact-card p { font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
 .contact-card__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .contact-card__tags .chip { font-size: 12px; border-color: rgba(90, 24, 32, 0.3); }
-.contact-card__where { margin-top: auto; color: var(--wine-2) !important; font-size: 10px !important; }
+.contact-card__where { text-wrap: balance; margin-top: auto; color: var(--wine-2) !important; font-size: 10px !important; }
 .contact-card__list { counter-reset: brief; }
 .contact-card__list li { display: grid; grid-template-columns: 34px 1fr; padding: 11px 0; border-top: 1px solid rgba(220, 235, 247, 0.15); font-size: 16px; line-height: 1.4; }
 .contact-card__list li::before { counter-increment: brief; content: counter(brief, decimal-leading-zero); font-size: 11px; font-weight: 700; color: var(--blush); padding-top: 3px; }

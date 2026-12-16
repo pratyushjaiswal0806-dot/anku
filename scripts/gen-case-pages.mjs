@@ -17,6 +17,13 @@ const shell = ({ title, description, body, main, entry = body.match(/data-page="
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ankita Shah" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="/assets/img/portrait-720.webp" />
+    <meta property="og:image:alt" content="Ankita Shah in a park, smiling, holding a colouring book that says Keep Going" />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#5a1820" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>try{var d=document.documentElement;d.classList.add('no-loader');if(sessionStorage.getItem('as-nav'))d.classList.add('is-arriving')}catch(e){}</script>
@@ -329,7 +336,7 @@ const contact = `
             </div>
             <span class="channel-card__arrow">↗</span>
           </a>
-          <a class="channel-card" href="https://www.linkedin.com" target="_blank" rel="noopener" data-cursor="open">
+          <a class="channel-card" href="https://www.linkedin.com/in/ankitashah23" target="_blank" rel="noopener" data-cursor="open">
             <span class="channel-card__kind smallcaps">professional</span>
             <div>
               <h3 class="channel-card__title">linkedin</h3>
@@ -337,11 +344,19 @@ const contact = `
             </div>
             <span class="channel-card__arrow">↗</span>
           </a>
-          <a class="channel-card" href="https://www.instagram.com" target="_blank" rel="noopener" data-cursor="open">
+          <a class="channel-card" href="https://www.instagram.com/ankitaaashah" target="_blank" rel="noopener" data-cursor="open">
             <span class="channel-card__kind smallcaps">creative</span>
             <div>
               <h3 class="channel-card__title">instagram</h3>
               <p class="channel-card__sub">Visual notes, reels &amp; stories</p>
+            </div>
+            <span class="channel-card__arrow">↗</span>
+          </a>
+          <a class="channel-card" href="https://youtube.com/@onlywithankita" target="_blank" rel="noopener" data-cursor="open">
+            <span class="channel-card__kind smallcaps">film</span>
+            <div>
+              <h3 class="channel-card__title">youtube</h3>
+              <p class="channel-card__sub">Films, covers &amp; mock TVCs</p>
             </div>
             <span class="channel-card__arrow">↗</span>
           </a>

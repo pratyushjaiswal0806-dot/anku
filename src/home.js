@@ -12,7 +12,7 @@ const brands = [
   { name: 'Adani Group', logo: LOGO('adani'), slug: 'adani', stat: '81K+', note: 'follower growth' },
   { name: 'Nykaa', logo: LOGO('nykaa'), slug: 'nykaa', stat: '100%', note: 'on-time delivery' },
   { name: 'Stranger & Sons', logo: LOGO('stranger'), slug: 'stranger-and-sons', stat: '28.7K+', note: 'instagram community' },
-  { name: 'Serious Slice', word: 'serious <em>slice</em>', slug: 'serious-slice', stat: '2.4M+', note: 'organic reach' },
+  { name: 'Serious Slice', logo: LOGO('serious-slice'), slug: 'serious-slice', stat: '2.4M+', note: 'organic reach' },
   { name: 'amanté', logo: LOGO('amante'), slug: 'amante', stat: '200K+', note: 'campaign views' },
   { name: 'Apollo Athenaa', logo: LOGO('apollo'), slug: 'apollo', stat: '2', note: 'health campaigns' },
   { name: 'Delta Galil × Reliance', logo: LOGO('delta-reliance'), slug: 'athena', stat: '170K+', note: 'christmas views' },

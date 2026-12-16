@@ -35,6 +35,10 @@
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --header-h: 80px;
   --section-pad: clamp(90px, 11vw, 150px);
+  /* compact tier: short closing bands (CTAs) and the last chapter before the footer */
+  --section-pad-sm: clamp(64px, 7vw, 100px);
+  /* seam: how far each chapter laps over the one before, and its corner radius */
+  --seam: clamp(24px, 3vw, 44px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,7 +95,7 @@ h1, h2, h3, h4, p { margin: 0; }
   letter-spacing: -0.045em;
   line-height: 0.92;
 }
-.h2 { font-size: clamp(44px, 6.4vw, 104px); }
+.h2 { font-size: clamp(40px, 5.4vw, 86px); }
 .display em, .h2 em, .serif-i {
   font-family: var(--serif);
   font-style: italic;
@@ -103,6 +107,30 @@ h1, h2, h3, h4, p { margin: 0; }
 .smallcaps { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
 .kicker { display: inline-flex; align-items: center; gap: 12px; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
 .kicker::before { content: ''; width: 34px; height: 1px; background: currentColor; }
+/* chapter label: "01 — the roster", sits above a section heading */
+.sec-kicker { color: var(--cherry); }
+.sec-kicker i { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 17px; letter-spacing: 0; text-transform: none; margin-right: -2px; }
+[data-theme="dark"] .sec-kicker { color: var(--blush); }
+.sec-head > .sec-kicker { flex-basis: 100%; margin-bottom: -4px; }
+
+/* ─────────────────────────────────────────────
+   Seams — each chapter laps over the one before,
+   like stacked sheets (same edge as the footer panel)
+   ───────────────────────────────────────────── */
+:is(.brands, .offering, .works, .notes, .contact,
+    .method, .beyond, .offduty, .faq, .about-cta,
+    .dispatch-section, .contact-steps, .contact-channels, .contact-faq, .contact-cta,
+    .work-cta,
+    .case-body, .case-outcome, .case-gallery, .more-work, .case-pager) {
+  position: relative; z-index: 1;
+  margin-top: calc(var(--seam) * -1);
+  border-radius: var(--seam) var(--seam) 0 0;
+  box-shadow: 0 -24px 40px -32px rgba(58, 14, 20, 0.5);
+}
+
+/* focus: one visible ring everywhere; blush on the dark chapters */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--cherry); outline-offset: 3px; }
+:where([data-theme="dark"], .beyond, .contact-card--brief, .contact-channels, .case-outcome, .case-gallery, .notes) :focus-visible { outline-color: var(--blush); }
 
 .u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--ease); padding-bottom: 2px; }
 .u-link:hover { background-size: 100% 1px; }
@@ -165,6 +193,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .work-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--wine); }
 .work-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--ease); will-change: transform; }
 .work-card__media img.is-contain { object-fit: contain; padding: 18%; background: var(--blush-2); }
+.work-card__logo { position: absolute; z-index: 2; right: 14px; bottom: 14px; display: grid; place-items: center; padding: 8px 14px; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55); overflow: hidden; }
+.work-card__logo img { position: static; display: block; width: auto; height: 44px; max-width: 120px; object-fit: contain; scale: 1 !important; }
+.work-card__media img.is-logo { object-fit: contain; padding: 12%; background: #fff; }
 .work-card:hover .work-card__media img { scale: 1.05; }
 .work-card__type {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 20px;
@@ -238,18 +269,46 @@ html.lift-closed .lift__sign, .is-arriving .lift__sign { transform: translate(-5
    Cursor
    ───────────────────────────────────────────── */
 .cursor { position: fixed; top: 0; left: 0; z-index: 9800; pointer-events: none; transition: opacity 0.3s; }
-.cursor__dot, .cursor__ring { position: fixed; top: 0; left: 0; border-radius: 50%; }
-.cursor__dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--cherry); }
-.cursor__ring {
-  width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid var(--wine);
-  display: grid; place-items: center;
-  transition: width 0.5s var(--ease), height 0.5s var(--ease), margin 0.5s var(--ease), background-color 0.5s var(--ease), border-color 0.5s var(--ease);
+.cursor__dot, .cursor__ring { position: fixed; top: 0; left: 0; }
+
+/* point: a cherry four-point sparkle (the hero's doodle stars) with a paper halo */
+.cursor__dot {
+  width: 16px; height: 16px; margin: -8px 0 0 -8px;
+  filter: drop-shadow(0 0 0.6px var(--paper)) drop-shadow(0 0 0.6px var(--paper)) drop-shadow(0 0 0.6px var(--paper)) drop-shadow(0 1px 3px rgba(58, 14, 20, 0.35));
+  transition: opacity 0.25s;
 }
-.cursor__label { font-family: var(--display); font-size: 13px; font-weight: 600; text-transform: lowercase; color: var(--sky); opacity: 0; transform: scale(0.6); transition: opacity 0.3s, transform 0.5s var(--ease); white-space: nowrap; }
-.cursor.has-label .cursor__ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--wine); border-color: var(--wine); }
-.cursor.has-label .cursor__label { opacity: 1; transform: scale(1); }
-.cursor.is-hover .cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--cherry); }
-.cursor.is-down .cursor__ring { transform: scale(0.8); }
+.cursor__dot::before {
+  content: ''; position: absolute; inset: 0; background: var(--cherry);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.9 6.1 13.9 9.1 20 10 13.9 10.9 10.9 13.9 10 20 9.1 13.9 6.1 10.9 0 10 6.1 9.1 9.1 6.1 10 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.9 6.1 13.9 9.1 20 10 13.9 10.9 10.9 13.9 10 20 9.1 13.9 6.1 10.9 0 10 6.1 9.1 9.1 6.1 10 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.5s var(--ease), background-color 0.3s;
+}
+
+/* follower: an invisible anchor that trails the star and carries the label tag */
+.cursor__ring { width: 0; height: 0; filter: drop-shadow(0 4px 8px rgba(58, 14, 20, 0.25)); }
+.cursor.is-hover .cursor__dot::before { transform: rotate(45deg) scale(1.5); }
+.cursor.is-down .cursor__dot::before { transform: rotate(90deg) scale(0.75); }
+.cursor.is-hover.is-down .cursor__dot::before { transform: rotate(135deg) scale(1.1); }
+
+/* labelled: a little admit-one ticket hangs off the star — punched sides, dashed tear line, tilted */
+.cursor__label {
+  position: absolute; left: 14px; top: 12px;
+  padding: 8px 14px 8px 15px;
+  font: 700 10px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap;
+  color: var(--cherry); background: var(--cream);
+  outline: 1px dashed rgba(163, 32, 42, 0.55); outline-offset: -4px;
+  -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 4px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 4px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 4px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  transform-origin: 0 0;
+  opacity: 0; transform: rotate(-4deg) translateY(-6px) scale(0.85);
+  transition: opacity 0.2s, transform 0.45s var(--ease);
+}
+.cursor.has-label .cursor__label { opacity: 1; transform: rotate(-4deg); }
+.cursor.has-label .cursor__dot::before { transform: rotate(45deg) scale(1.2); }
+.cursor.is-down.has-label .cursor__label { transform: rotate(-4deg) scale(0.94); }
+
 .cursor.is-hidden { opacity: 0; }
 @media (hover: none), (pointer: coarse) { .cursor { display: none !important; } }
 @media (hover: hover) and (pointer: fine) {
@@ -391,7 +450,7 @@ body[data-page="home"] .site-footer-root { background: var(--sky); }
 body[data-page="about"] .site-footer-root { background: var(--cream); }
 body[data-page="work"] .site-footer-root { background: var(--blush-2); }
 body[data-page="case"] .site-footer-root { background: var(--sky); }
-body[data-page="contact"] .site-footer-root { background: var(--sky); }
+body[data-page="contact"] .site-footer-root { background: var(--cream); }
 .footer { background: var(--wine-deep); color: var(--sky); padding: clamp(70px, 9vw, 120px) var(--pad) 28px; overflow: hidden; }
 .footer__grid { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 48px; }
 .footer__head { display: block; margin-bottom: 20px; color: var(--denim); }

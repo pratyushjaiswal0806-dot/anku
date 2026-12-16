@@ -255,8 +255,9 @@ const DEFAULT_JOBS: Job[] = [
   { title: "dispatch brief", href: "/contact.html" },
 ]
 const DEFAULT_SOCIALS: Social[] = [
-  { kind: "linkedin", href: "https://www.linkedin.com" },
-  { kind: "instagram", href: "https://www.instagram.com" },
+  { kind: "linkedin", href: "https://www.linkedin.com/in/ankitashah23" },
+  { kind: "instagram", href: "https://www.instagram.com/ankitaaashah" },
+  { kind: "youtube", href: "https://youtube.com/@onlywithankita" },
 ]
 const DEFAULT_STICKERS: StickerSpec[] = ["burst", "smiley", "heart", "daisy", "bubble", "camera"]
 const DEFAULT_CREDITS: Credit[] = [
@@ -326,8 +327,8 @@ const CSS =
   // top bar
   ".ssf-top{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:clamp(16px,2cqw,28px) clamp(10px,1.6cqw,22px) clamp(20px,3.8cqw,48px)}" +
   ".ssf-nav{justify-self:start;position:relative;display:grid;place-items:center;width:clamp(58px,6.2cqw,80px);height:clamp(42px,4.4cqw,56px);font-weight:800;font-size:clamp(15px,1.6cqw,20px);letter-spacing:-.02em;color:var(--ssf-ink)}" +
-  ".ssf-nav svg{position:absolute;left:-6%;top:-14%;width:72%;height:auto;color:var(--ssf-accent);transition:transform .7s cubic-bezier(.2,1.4,.3,1)}" +
-  ".ssf-nav span{position:relative;transition:transform .4s cubic-bezier(.2,1.6,.3,1)}" +
+  ".ssf-nav svg{position:absolute;left:50%;top:50%;width:112%;height:auto;translate:-50% -50%;color:var(--ssf-accent);transition:transform .7s cubic-bezier(.2,1.4,.3,1)}" +
+  ".ssf-nav span{position:relative;color:var(--ssf-cream);transition:transform .4s cubic-bezier(.2,1.6,.3,1)}" +
   ".ssf-nav:hover svg{transform:rotate(72deg) scale(1.12)}" +
   ".ssf-nav:hover span{transform:rotate(-6deg) scale(1.06)}" +
   ".ssf-logo{display:block;color:var(--ssf-ink)}" +

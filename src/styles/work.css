@@ -14,7 +14,7 @@
 .work-hero__lead { max-width: 46ch; font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; color: var(--ink-soft); }
 .dd--work-star { width: clamp(50px, 6vw, 90px); color: var(--cherry); rotate: 12deg; }
 
-.work-index { background: var(--sky); color: var(--wine); padding: 0 var(--pad) var(--section-pad); }
+.work-index { background: var(--sky); color: var(--wine); padding: 0 var(--pad) var(--section-pad-sm); }
 .filters {
   position: sticky; top: calc(var(--header-h) + 6px); z-index: 5;
   display: flex; flex-wrap: wrap; gap: 6px; width: fit-content; max-width: 100%; padding: 6px; border-radius: 999px;
@@ -60,6 +60,6 @@
 
 .work-cta { background: var(--blush-2); color: var(--wine); padding: var(--section-pad) var(--pad); text-align: center; }
 .work-cta .script { font-size: clamp(22px, 2vw, 28px); color: var(--cherry); rotate: -2deg; }
-.work-cta .h2 { margin: 16px auto 0; max-width: 14ch; font-size: clamp(44px, 6vw, 96px); }
+.work-cta .h2 { margin: 16px auto 0; max-width: 14ch; }
 .work-cta .h2 em { color: var(--cherry); }
 .work-cta__btns { margin-top: 40px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }

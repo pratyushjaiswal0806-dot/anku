@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact — Ankita Shah, Marketing &amp; Brand Strategist</title>
     <meta name="description" content="Get in touch with Ankita Shah for brand strategy, social media direction, and creator partnerships. Send a brief or schedule a conversation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ankita Shah" />
+    <meta property="og:title" content="Contact — Ankita Shah, Marketing &amp; Brand Strategist" />
+    <meta property="og:description" content="Get in touch with Ankita Shah for brand strategy, social media direction, and creator partnerships. Send a brief or schedule a conversation." />
+    <meta property="og:image" content="/assets/img/portrait-720.webp" />
+    <meta property="og:image:alt" content="Ankita Shah in a park, smiling, holding a colouring book that says Keep Going" />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#5a1820" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>try{var d=document.documentElement;d.classList.add('no-loader');if(sessionStorage.getItem('as-nav'))d.classList.add('is-arriving')}catch(e){}</script>
@@ -54,11 +61,8 @@
     </div>
     <div class="progress" aria-hidden="true"><span></span></div>
 
-    <a class="skip-link" href="#main">skip to content</a>
     <main id="main">
-      <section class="contact-hero" data-doodle-field>
-        <span class="dd dd--ct-star" data-doodle="star" data-float aria-hidden="true"></span>
-        <span class="dd dd--ct-spark" data-doodle="sparkle" data-float aria-hidden="true"></span>
+      <section class="contact-hero">
         <div class="contact-hero__top smallcaps">
           <a href="/" class="u-link" data-label="home">← home</a>
           <span class="rule"></span>
@@ -78,9 +82,9 @@
           </div>
           <div class="telemetry-card telemetry-card--time">
             <div class="telemetry-card__label smallcaps"><span>local telemetry</span><span>02</span></div>
-            <div class="telemetry-card__main"><span class="clock">--:--</span> <span class="tz-note">IST (UTC+5:30)</span></div>
+            <div class="telemetry-card__main"><span class="clock">--:--</span> <span style="font-size: 13px; font-weight: 500; color: var(--wine-2);">IST (UTC+5:30)</span></div>
             <p class="telemetry-card__sub">Based in Bengaluru, India · open worldwide.</p>
-            <span class="chip chip--tz">flexible timezone overlap</span>
+            <span class="chip" style="align-self: flex-start; font-size: 11px;">flexible timezone overlap</span>
           </div>
           <div class="telemetry-card telemetry-card--status">
             <div class="telemetry-card__label smallcaps"><span>status &amp; rhythm</span><span>03</span></div>
@@ -91,9 +95,91 @@
         </div>
       </section>
 
+      <section class="dispatch-section" id="dispatch">
+        <div class="dispatch-wrap">
+          <div class="dispatch-head">
+            <span class="smallcaps kicker" style="color: var(--cherry);">the dispatch desk</span>
+            <h2 class="h2">send a brief <em>in two minutes</em></h2>
+            <p>Fill out the details below. It pre-populates your email client with a structured brief, or you can copy the formatted brief with one click.</p>
+          </div>
+
+          <form class="dispatch-form" id="dispatch-form" novalidate>
+            <div class="dispatch-form__bar">
+              <span class="smallcaps">AS-BRIEF-2026 // CONFIDENTIAL DISPATCH</span>
+              <span class="script">desk 01</span>
+            </div>
+
+            <div class="dispatch-form__body">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-group__head" for="sender-name"><i>01</i> your name *</label>
+                  <input class="form-input" type="text" id="sender-name" name="name" placeholder="Ankita, Maya, Alex..." required />
+                </div>
+                <div class="form-group">
+                  <label class="form-group__head" for="sender-brand"><i>02</i> brand or organisation</label>
+                  <input class="form-input" type="text" id="sender-brand" name="brand" placeholder="e.g. Nykaa, amanté, stealth startup..." />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-group__head" for="sender-email"><i>03</i> your email address *</label>
+                <input class="form-input" type="email" id="sender-email" name="email" placeholder="you@company.com" required />
+              </div>
+
+              <div class="form-group">
+                <span class="form-group__head"><i>04</i> what kind of work is this? <span class="form-group__hint">(select all that apply)</span></span>
+                <div class="chip-group" role="group" aria-label="Select services needed">
+                  <button type="button" class="chip-toggle" data-service="Brand Strategy" aria-pressed="false">brand strategy <span class="chip-icon">+</span></button>
+                  <button type="button" class="chip-toggle" data-service="Social Media Direction" aria-pressed="false">social media direction <span class="chip-icon">+</span></button>
+                  <button type="button" class="chip-toggle" data-service="Content Direction" aria-pressed="false">content direction <span class="chip-icon">+</span></button>
+                  <button type="button" class="chip-toggle" data-service="Creator Partnerships" aria-pressed="false">creator partnerships <span class="chip-icon">+</span></button>
+                  <button type="button" class="chip-toggle" data-service="End-to-End Ownership" aria-pressed="false">end-to-end ownership <span class="chip-icon">+</span></button>
+                  <button type="button" class="chip-toggle" data-service="Exploratory / Coffee" aria-pressed="false">exploratory / coffee <span class="chip-icon">+</span></button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-group__head"><i>05</i> target timeline</span>
+                <div class="timeline-group" role="radiogroup" aria-label="Select target timeline">
+                  <button type="button" class="timeline-option is-selected" aria-pressed="true">immediate (1–2 weeks)</button>
+                  <button type="button" class="timeline-option" aria-pressed="false">next month</button>
+                  <button type="button" class="timeline-option" aria-pressed="false">Q1–Q2 2026</button>
+                  <button type="button" class="timeline-option" aria-pressed="false">flexible / exploring</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-group__head" for="sender-brief"><i>06</i> the problem or brief</label>
+                <textarea class="form-textarea" id="sender-brief" name="brief" placeholder="Tell me about what you're building, the real problem to solve, and what done looks like..."></textarea>
+              </div>
+
+              <div class="dispatch-form__foot">
+                <p class="dispatch-form__note">Clicking dispatch generates a pre-formatted email in your default client, with zero account sign-up needed.</p>
+                <button type="submit" class="btn btn--wine" data-magnetic><span>dispatch brief</span><i>↗</i></button>
+              </div>
+            </div>
+          </form>
+
+          <div class="dispatch-receipt" id="dispatch-receipt">
+            <div class="dispatch-receipt__head">
+              <div>
+                <span class="smallcaps" style="font-size: 11px; color: var(--wine-2);">correspondence receipt // AS-2026</span>
+                <h3 style="font-family: var(--display); font-size: 20px; font-weight: 700; margin-top: 4px;">your brief is ready</h3>
+              </div>
+              <span class="dispatch-receipt__stamp">prepared</span>
+            </div>
+            <pre class="dispatch-receipt__preview" id="receipt-preview"></pre>
+            <div class="dispatch-receipt__actions">
+              <button type="button" class="btn btn--wine" id="receipt-copy-btn"><span>copy brief text</span><i>📋</i></button>
+              <a href="mailto:ankitashah.work@gmail.com" class="btn btn--line"><span>open mail manually</span><i>↗</i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="contact-steps">
         <div class="contact-steps__head">
-          <span class="smallcaps kicker kicker--wine">the engagement rhythm</span>
+          <span class="smallcaps kicker" style="color: var(--wine-2);">the engagement rhythm</span>
           <h2 class="h2">how we’ll <em>work together</em></h2>
         </div>
         <div class="contact-steps__grid">
@@ -115,101 +201,9 @@
         </div>
       </section>
 
-      <section class="dispatch-section" id="dispatch">
-        <div class="dispatch-wrap">
-          <div class="dispatch-head">
-            <span class="smallcaps kicker kicker--cherry">the dispatch desk</span>
-            <h2 class="h2">send a brief <em>in two minutes</em></h2>
-            <p>Fill out the details below. I save your brief and open a ready-written email, or you can copy it with one click.</p>
-            <div class="dispatch-head__direct">
-              <span class="smallcaps">prefer plain email?</span>
-              <a href="mailto:ankitashah.work@gmail.com">ankitashah.work@gmail.com</a>
-              <span>Replies within 24–48 hours.</span>
-            </div>
-          </div>
-
-          <form class="dispatch-form" id="dispatch-form" novalidate>
-            <div class="dispatch-form__bar">
-              <span class="smallcaps">a brief for ankita // private</span>
-              <span class="script">desk 01</span>
-            </div>
-
-            <div class="dispatch-form__body">
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label class="form-group__head" for="sender-name"><i>01</i> your name *</label>
-                  <input class="form-input" type="text" id="sender-name" name="name" placeholder="Ankita, Maya, Alex..." autocomplete="name" required aria-describedby="err-name" />
-                  <p class="form-error" id="err-name" role="alert"></p>
-                </div>
-                <div class="form-group">
-                  <label class="form-group__head" for="sender-brand"><i>02</i> brand or organisation</label>
-                  <input class="form-input" type="text" id="sender-brand" name="brand" placeholder="e.g. Nykaa, amanté, stealth startup..." autocomplete="organization" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-group__head" for="sender-email"><i>03</i> your email address *</label>
-                <input class="form-input" type="email" id="sender-email" name="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="err-email" />
-                <p class="form-error" id="err-email" role="alert"></p>
-              </div>
-
-              <div class="form-group">
-                <span class="form-group__head" id="lbl-services"><i>04</i> what kind of work is this? <span class="form-group__hint">(select all that apply)</span></span>
-                <div class="chip-group" role="group" aria-labelledby="lbl-services">
-                  <button type="button" class="chip-toggle" data-service="Brand Strategy" aria-pressed="false">brand strategy <span class="chip-icon" aria-hidden="true">+</span></button>
-                  <button type="button" class="chip-toggle" data-service="Social Media Direction" aria-pressed="false">social media direction <span class="chip-icon" aria-hidden="true">+</span></button>
-                  <button type="button" class="chip-toggle" data-service="Content Direction" aria-pressed="false">content direction <span class="chip-icon" aria-hidden="true">+</span></button>
-                  <button type="button" class="chip-toggle" data-service="Creator Partnerships" aria-pressed="false">creator partnerships <span class="chip-icon" aria-hidden="true">+</span></button>
-                  <button type="button" class="chip-toggle" data-service="End-to-End Ownership" aria-pressed="false">end-to-end ownership <span class="chip-icon" aria-hidden="true">+</span></button>
-                  <button type="button" class="chip-toggle" data-service="Exploratory / Coffee" aria-pressed="false">exploratory / coffee <span class="chip-icon" aria-hidden="true">+</span></button>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <span class="form-group__head" id="lbl-timeline"><i>05</i> target timeline</span>
-                <div class="timeline-group" role="radiogroup" aria-labelledby="lbl-timeline">
-                  <button type="button" role="radio" class="timeline-option is-selected" aria-checked="true">immediate (1–2 weeks)</button>
-                  <button type="button" role="radio" class="timeline-option" aria-checked="false">next month</button>
-                  <button type="button" role="radio" class="timeline-option" aria-checked="false">in the next 3–6 months</button>
-                  <button type="button" role="radio" class="timeline-option" aria-checked="false">flexible / exploring</button>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-group__head" for="sender-brief"><i>06</i> the problem or brief</label>
-                <textarea class="form-textarea" id="sender-brief" name="brief" placeholder="Tell me about what you're building, the real problem to solve, and what done looks like..."></textarea>
-              </div>
-
-              <div class="form-hp" aria-hidden="true"><label>leave this empty <input type="text" name="website" id="sender-website" tabindex="-1" autocomplete="off" /></label></div>
-
-              <div class="dispatch-form__foot">
-                <p class="dispatch-form__note">Your brief is saved so I can reply, and a pre-written email opens in your mail app. It is only used to answer you.</p>
-                <button type="submit" class="btn btn--wine" id="dispatch-submit" data-magnetic><span>dispatch brief</span><i>↗</i></button>
-              </div>
-            </div>
-          </form>
-
-          <div class="dispatch-receipt" id="dispatch-receipt" aria-live="polite">
-            <div class="dispatch-receipt__head">
-              <div>
-                <span class="smallcaps receipt-kicker">correspondence receipt</span>
-                <h3 class="receipt-title" id="receipt-title">your brief is ready</h3>
-              </div>
-              <span class="dispatch-receipt__stamp" id="receipt-stamp">saved</span>
-            </div>
-            <pre class="dispatch-receipt__preview" id="receipt-preview"></pre>
-            <p class="dispatch-receipt__status" id="receipt-status"></p>
-            <div class="dispatch-receipt__actions">
-              <button type="button" class="btn btn--wine" id="receipt-copy-btn"><span>copy brief text</span><i aria-hidden="true">✦</i></button>
-              <a href="mailto:ankitashah.work@gmail.com" class="btn btn--line"><span>open mail manually</span><i>↗</i></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="contact-channels" data-theme="dark">
         <div class="contact-channels__head">
-          <span class="smallcaps kicker kicker--blush">direct touchpoints</span>
+          <span class="smallcaps kicker" style="color: var(--blush);">direct touchpoints</span>
           <h2 class="h2">other ways to <em>say hello</em></h2>
         </div>
         <div class="channels-grid">
@@ -221,7 +215,7 @@
             </div>
             <span class="channel-card__arrow">↗</span>
           </a>
-          <a class="channel-card" href="https://www.linkedin.com" target="_blank" rel="noopener" data-cursor="open">
+          <a class="channel-card" href="https://www.linkedin.com/in/ankitashah23" target="_blank" rel="noopener" data-cursor="open">
             <span class="channel-card__kind smallcaps">professional</span>
             <div>
               <h3 class="channel-card__title">linkedin</h3>
@@ -229,7 +223,7 @@
             </div>
             <span class="channel-card__arrow">↗</span>
           </a>
-          <a class="channel-card" href="https://www.instagram.com" target="_blank" rel="noopener" data-cursor="open">
+          <a class="channel-card" href="https://www.instagram.com/ankitaaashah" target="_blank" rel="noopener" data-cursor="open">
             <span class="channel-card__kind smallcaps">creative</span>
             <div>
               <h3 class="channel-card__title">instagram</h3>
@@ -237,21 +231,32 @@
             </div>
             <span class="channel-card__arrow">↗</span>
           </a>
-          <a class="channel-card" href="/about.html" data-cursor="open">
-            <span class="channel-card__kind smallcaps">credentials</span>
+          <a class="channel-card" href="https://youtube.com/@onlywithankita" target="_blank" rel="noopener" data-cursor="open">
+            <span class="channel-card__kind smallcaps">film</span>
             <div>
-              <h3 class="channel-card__title">the full story</h3>
-              <p class="channel-card__sub">Work history, tools &amp; how I think</p>
+              <h3 class="channel-card__title">youtube</h3>
+              <p class="channel-card__sub">Films, covers &amp; mock TVCs</p>
             </div>
             <span class="channel-card__arrow">↗</span>
+          </a>
+          <a class="channel-card" href="#" target="_blank" rel="noopener" data-cursor="open">
+            <span class="channel-card__kind smallcaps">credentials</span>
+            <div>
+              <h3 class="channel-card__title">résumé</h3>
+              <p class="channel-card__sub">Download complete work history</p>
+            </div>
+            <span class="channel-card__arrow">↓</span>
           </a>
         </div>
       </section>
 
-      <section class="faq" id="faq">
-        <div class="faq__grid">
-          <div><h2 class="h2 faq__title">questions before <em>reaching out</em></h2></div>
-          <div class="faq__list">
+      <section class="contact-faq">
+        <div class="contact-faq__grid">
+          <div>
+            <h2 class="h2 contact-faq__title">questions before <em>reaching out</em></h2>
+            <p class="contact-faq__aside">Quick answers to common questions about availability, geography, and team fit.</p>
+          </div>
+          <div class="contact-faq__list">
             <details class="qa"><summary><span class="qa__no">01</span><span class="qa__q">do you work with international or remote teams?</span><span class="qa__icon"></span></summary><div class="qa__a"><p>Yes, regularly. I'm based in India (IST, UTC+5:30) and have managed campaigns and cross-functional teams spanning the UK, US, UAE, and Southeast Asia with flexible overlapping time zones.</p></div></details>
             <details class="qa"><summary><span class="qa__no">02</span><span class="qa__q">what is the shortest engagement you take on?</span><span class="qa__icon"></span></summary><div class="qa__a"><p>Engagements range from 2-week focused brand strategy sprints or creator audit workshops to multi-month campaign rollouts and retainer advisory roles.</p></div></details>
             <details class="qa"><summary><span class="qa__no">03</span><span class="qa__q">can you plug into our existing in-house team or creative agency?</span><span class="qa__icon"></span></summary><div class="qa__a"><p>Absolutely. Having worked both agency-side (22feet Tribal Worldwide, Famous Innovations) and in-house, I speak the language of both design studios and business stakeholders.</p></div></details>

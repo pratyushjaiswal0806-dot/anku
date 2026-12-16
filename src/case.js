@@ -75,7 +75,7 @@ export function render() {
 
   /* ── hero ── */
   const cover = c.cover
-    ? `<img src="${c.cover}" alt="${c.brand} campaign" fetchpriority="high" decoding="async" class="${c.coverFit === 'contain' ? 'is-contain' : ''}" />`
+    ? `<img src="${c.cover}" alt="${c.brand} campaign" fetchpriority="high" decoding="async" class="${c.coverFit ? 'is-' + c.coverFit : ''}" />`
     : `<span class="case-hero__type"><span>${c.brand}</span></span>`;
 
   const facts = [

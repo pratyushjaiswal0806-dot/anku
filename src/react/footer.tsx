@@ -40,8 +40,9 @@ export function mountFooter(el: HTMLElement) {
       copiedLabel="copied, talk soon!"
       note="*made with care, and a little chutzpah."
       socials={[
-        { kind: 'linkedin', href: 'https://www.linkedin.com' },
-        { kind: 'instagram', href: 'https://www.instagram.com' },
+        { kind: 'linkedin', href: 'https://www.linkedin.com/in/ankitashah23' },
+        { kind: 'instagram', href: 'https://www.instagram.com/ankitaaashah' },
+        { kind: 'youtube', href: 'https://youtube.com/@onlywithankita' },
       ]}
       credits={[
         { role: 'strategy & direction', name: 'ankita shah' },

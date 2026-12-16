@@ -19,13 +19,14 @@ function metricHtml(c) {
 export function workCard(c, { variant = 'grid', wide = false } = {}) {
   const no = pad(cases.indexOf(c) + 1);
   const media = c.cover
-    ? `<img src="${c.cover}" alt="${c.brand} campaign" width="400" height="300" loading="lazy" decoding="async" class="${c.coverFit === 'contain' ? 'is-contain' : ''}" />`
+    ? `<img src="${c.cover}" alt="${c.brand} campaign" width="400" height="300" loading="lazy" decoding="async" class="${c.coverFit ? 'is-' + c.coverFit : ''}" />`
     : `<span class="work-card__type"><span>${c.brand}</span></span>`;
 
   return `
   <a class="work-card work-card--${variant}${wide ? ' work-card--wide' : ''}" href="/work/${c.slug}.html" data-cursor="open" data-label="${c.brand}" data-category="${c.category}">
     <div class="work-card__media">
       ${media}
+      ${c.coverLogo ? `<span class="work-card__logo"><img src="${c.coverLogo}" alt="${c.brand} logo" loading="lazy" decoding="async" /></span>` : ''}
       <span class="work-card__stub smallcaps">case file ${no}</span>
     </div>
     <div class="work-card__body">
