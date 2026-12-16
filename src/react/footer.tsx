@@ -46,7 +46,7 @@ export function mountFooter(el: HTMLElement) {
       ]}
       credits={[
         { role: 'strategy & direction', name: 'ankita shah' },
-        { role: 'craft & code', name: 'vintage editorial & tactile motion' },
+        { role: 'craft & code', name: 'pratyush jaiswal' },
         { role: 'stickers', name: 'peel & slap freely' },
       ]}
       storageKey="as_sticker_slap_footer_v1"
